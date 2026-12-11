@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Progress — Component demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Progress">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Progress</span>
+      </div>
+      <span class="topbar-note">COMPONENT DEMO</span>
+    </header>
+
+    <section class="workspace" aria-label="Демонстрация компонента Progress">
+      <div class="workspace-heading">
+        <div>
+          <p class="overline">INTERACTIVE COMPONENT</p>
+          <h1>Progress</h1>
+          <p class="intro">Индикатор выполнения с управлением состоянием</p>
+        </div>
+
+      </div>
+
+      <div class="demo-layout">
+        <section class="visual-panel" aria-label="Предпросмотр индикатора">
+          <div class="panel-topline">
+            <span class="panel-label">ПРЕДПРОСМОТР</span>
+          </div>
+          <div class="progress-area">
+            <div class="progress-widget" id="progress-widget">
+              <svg class="progress-ring" viewBox="0 0 220 220" role="img"
+                   aria-labelledby="progress-title progress-description">
+                <title id="progress-title">Индикатор прогресса</title>
+                <desc id="progress-description">Выполнено 60 процентов</desc>
+                <circle class="progress-track" cx="110" cy="110" r="91"></circle>
+                <circle class="progress-value" id="progress-arc" cx="110" cy="110" r="91"></circle>
+              </svg>
+              <div class="progress-center" aria-hidden="true">
+                <span class="progress-number" id="progress-number">60</span>
+                <span class="progress-unit">ИЗ 100</span>
+              </div>
+            </div>
+            <p class="preview-caption" id="preview-caption">Текущее значение прогресса</p>
+          </div>
+          <div class="visual-footer">
+            <span><i class="legend legend-blue"></i> Выполнено</span>
+            <span><i class="legend legend-gray"></i> Осталось</span>
+          </div>
+        </section>
+
+        <aside class="settings-panel" aria-label="Управление компонентом">
+          <div class="settings-header">
+            <div>
+              <p class="overline">НАСТРОЙКИ</p>
+              <h2>Управление</h2>
+            </div>
+          </div>
+
+          <div class="value-control">
+            <div class="field-heading">
+              <label for="value-input">Value</label>
+              <output id="value-output" for="value-input">60%</output>
+            </div>
+            <div class="input-frame">
+              <input id="value-input" type="number" min="0" max="100" step="1"
+                     value="60" inputmode="numeric" aria-describedby="value-hint">
+              <span>%</span>
+            </div>
+            <input id="value-slider" class="range" type="range" min="0" max="100"
+                   step="1" value="60" aria-label="Значение прогресса">
+            <div class="range-limits"><span>0</span><span>100</span></div>
+            <p class="field-hint" id="value-hint">Укажите целое число от 0 до 100.</p>
+            <p class="field-error" id="value-error" role="alert" hidden></p>
+          </div>
+
+          <div class="section-rule"></div>
+
+          <div class="switch-list">
+            <div class="switch-row">
+              <div class="switch-text">
+                <span class="switch-name">Animate</span>
+                <span class="switch-help">Вращение по часовой стрелке</span>
+              </div>
+              <label class="switch">
+                <input id="animate-toggle" type="checkbox">
+                <span class="switch-ui"></span>
+                <span class="sr-only">Включить анимацию</span>
+              </label>
+            </div>
+            <div class="switch-row">
+              <div class="switch-text">
+                <span class="switch-name">Hide</span>
+                <span class="switch-help">Скрыть индикатор</span>
+              </div>
+              <label class="switch">
+                <input id="hide-toggle" type="checkbox">
+                <span class="switch-ui"></span>
+                <span class="sr-only">Скрыть индикатор</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="section-rule"></div>
+
+          <div class="component-state">
+            <div class="state-heading">
+              <span class="state-indicator" id="state-indicator"></span>
+              <span class="state-caption">СОСТОЯНИЕ КОМПОНЕНТА</span>
+            </div>
+            <strong id="state-name">Normal</strong>
+            <p id="state-description">Компонент отображает заданное значение.</p>
+          </div>
+
+          <button class="reset-button" id="reset-button" type="button">
+            <span aria-hidden="true">↺</span> Сбросить настройки
+          </button>
+        </aside>
+      </div>
+      <footer class="workspace-footer">
+        <span>HTML · CSS · JavaScript</span>
+        <span>Адаптация под экран и ориентацию</span>
+      </footer>
+    </section>
+    
+  </main>
+</body>
+</html>
